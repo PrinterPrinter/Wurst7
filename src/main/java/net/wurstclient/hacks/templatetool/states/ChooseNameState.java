@@ -78,10 +78,8 @@ public final class ChooseNameState extends TemplateToolState
 				Component.empty());
 			nameField.setBordered(false);
 			nameField.setMaxLength(32);
-			nameField.setFocused(true);
 			nameField.setTextColor(CommonColors.WHITE);
 			addWidget(nameField);
-			setFocused(nameField);
 			
 			includeTypesBox =
 				Checkbox.builder(Component.literal("Include block types"), tr)
@@ -96,6 +94,12 @@ public final class ChooseNameState extends TemplateToolState
 				Button.builder(Component.literal("Cancel"), b -> cancel())
 					.bounds(middleX - 50, middleY + 80, 100, 15).build();
 			addRenderableWidget(cancelButton);
+		}
+		
+		@Override
+		protected void setInitialFocus()
+		{
+			setInitialFocus(nameField);
 		}
 		
 		private void done()
@@ -150,10 +154,9 @@ public final class ChooseNameState extends TemplateToolState
 		}
 		
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor extractor,
-			int mouseX, int mouseY, float partialTicks)
+		public void extractRenderState(GuiGraphicsExtractor extractor)
 		{
-			super.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+			super.extractRenderState(extractor);
 			
 			// middle
 			int middleX = width / 2;
@@ -169,13 +172,11 @@ public final class ChooseNameState extends TemplateToolState
 			extractor.fill(x1, y1, x2, y2, 0x80000000);
 			
 			// name field
-			nameField.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			nameField.extractRenderState(extractor);
 		}
 		
 		@Override
-		public void extractBackground(GuiGraphicsExtractor extractor,
-			int mouseX, int mouseY, float deltaTicks)
+		public void extractBackground(GuiGraphicsExtractor extractor)
 		{
 			// Don't blur
 		}

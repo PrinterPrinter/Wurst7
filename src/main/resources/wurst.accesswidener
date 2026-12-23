@@ -4,8 +4,7 @@ accessible	class	net/minecraft/world/level/chunk/PalettedContainer$Data
 accessible	method	net/minecraft/client/KeyboardHandler	keyPress	(JILnet/minecraft/client/input/KeyEvent;)V
 accessible	method	net/minecraft/client/Minecraft	startUseItem	()V
 accessible	method	net/minecraft/client/MouseHandler	onButton	(JLnet/minecraft/client/input/MouseButtonInfo;I)V
-accessible	method	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	slotClicked	(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V
-accessible	method	net/minecraft/client/renderer/RenderPipelines	register	(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
+accessible	method	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	slotClicked	(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V
 accessible	method	net/minecraft/client/renderer/rendertype/RenderType	create	(Ljava/lang/String;Lnet/minecraft/client/renderer/rendertype/RenderSetup;)Lnet/minecraft/client/renderer/rendertype/RenderType;
 accessible	method	net/minecraft/core/component/DataComponentMap$Builder	setUnchecked	(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)V
 accessible	method	net/minecraft/world/entity/AgeableMob	setAgeLocked	(Z)V
@@ -22,7 +21,6 @@ accessible	field	net/minecraft/client/Minecraft	rightClickDelay	I
 accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	guiRenderState	Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
 accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	scissorStack	Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;
 accessible	field	net/minecraft/client/gui/components/ChatComponent	trimmedMessages	Ljava/util/List;
-accessible	field	net/minecraft/client/gui/components/CycleButton	name	Lnet/minecraft/network/chat/Component;
 accessible	field	net/minecraft/client/gui/components/toasts/ToastManager	queued	Ljava/util/Deque;
 accessible	field	net/minecraft/client/gui/screens/Screen	renderables	Ljava/util/List;
 accessible	field	net/minecraft/client/gui/screens/TitleScreen	fading	Z
@@ -30,6 +28,7 @@ accessible	field	net/minecraft/client/gui/screens/achievement/StatsScreen	isLoad
 accessible	field	net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen	selectedTab	Lnet/minecraft/world/item/CreativeModeTab;
 accessible	field	net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen	serverSelectionList	Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
 accessible	field	net/minecraft/client/gui/screens/options/controls/KeyBindsList$KeyEntry	name	Lnet/minecraft/network/chat/Component;
+accessible	field	net/minecraft/client/multiplayer/ClientHandshakePacketListenerImpl	connection	Lnet/minecraft/network/Connection;
 accessible	field	net/minecraft/client/multiplayer/ClientPacketListener	chatSession	Lnet/minecraft/network/chat/LocalChatSession;
 accessible	field	net/minecraft/client/multiplayer/ClientPacketListener	signedMessageEncoder	Lnet/minecraft/network/chat/SignedMessageChain$Encoder;
 accessible	field	net/minecraft/client/multiplayer/MultiPlayerGameMode	destroyDelay	I
@@ -39,6 +38,7 @@ accessible	field	net/minecraft/client/player/FirstPersonHandsAndItems	mainHandHe
 accessible	field	net/minecraft/client/player/FirstPersonHandsAndItems	oMainHandHeight	F
 accessible	field	net/minecraft/client/player/LocalPlayer	xRotLast	F
 accessible	field	net/minecraft/client/player/LocalPlayer	yRotLast	F
+accessible	field	net/minecraft/network/Connection	channel	Lio/netty/channel/Channel;
 accessible	field	net/minecraft/network/protocol/game/ClientboundSectionBlocksUpdatePacket	sectionPos	Lnet/minecraft/core/SectionPos;
 accessible	field	net/minecraft/world/entity/Entity	stuckSpeedMultiplier	Lnet/minecraft/world/phys/Vec3;
 accessible	field	net/minecraft/world/entity/LivingEntity	equipment	Lnet/minecraft/world/entity/EntityEquipment;

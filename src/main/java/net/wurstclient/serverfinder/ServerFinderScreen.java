@@ -175,7 +175,7 @@ public class ServerFinderScreen extends Screen
 				working++;
 				String name = "Grief me #" + working;
 				String ip = pinger.getServerIP();
-				addServerToList(name, ip);
+				minecraft.execute(() -> addServerToList(name, ip));
 			}
 			
 			pingers.remove(i);
@@ -219,8 +219,7 @@ public class ServerFinderScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		extractor.centeredText(font, "Server Finder", width / 2, 20,
 			CommonColors.WHITE);
@@ -235,12 +234,11 @@ public class ServerFinderScreen extends Screen
 		
 		extractor.text(font, "Server address:", width / 2 - 100,
 			height / 4 + 24, CommonColors.LIGHT_GRAY);
-		ipBox.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		ipBox.extractRenderState(extractor);
 		
 		extractor.text(font, "Max. threads:", width / 2 - 100, height / 4 + 60,
 			CommonColors.LIGHT_GRAY);
-		maxThreadsBox.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
+		maxThreadsBox.extractRenderState(extractor);
 		
 		extractor.centeredText(font, state.toString(), width / 2,
 			height / 4 + 73, CommonColors.LIGHT_GRAY);
@@ -251,8 +249,7 @@ public class ServerFinderScreen extends Screen
 			height / 4 + 94, CommonColors.LIGHT_GRAY);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 	}
 	
 	@Override

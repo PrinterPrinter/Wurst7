@@ -96,8 +96,7 @@ public final class EditBlockScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		Matrix3x2fStack matrixStack = extractor.pose();
 		Font tr = minecraft.font;
@@ -105,11 +104,10 @@ public final class EditBlockScreen extends Screen
 		extractor.centeredText(tr, setting.getName(), width / 2, 20,
 			CommonColors.WHITE);
 		
-		blockField.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		blockField.extractRenderState(extractor);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
 		extractor.guiRenderState.up();
 		matrixStack.pushMatrix();

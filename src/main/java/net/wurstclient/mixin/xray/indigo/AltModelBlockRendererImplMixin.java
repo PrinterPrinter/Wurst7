@@ -12,9 +12,10 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +24,7 @@ import net.wurstclient.WurstClient;
 import net.wurstclient.hacks.XRayHack;
 
 /**
- * Last updated for Fabric Renderer Indigo 9.1.7 (Minecraft 26.3-snapshot-5).
+ * Last updated for Fabric Renderer Indigo 10.0.0 (Minecraft 26.4-rc-1).
  */
 @Pseudo
 @Mixin(
@@ -56,21 +57,29 @@ public abstract class AltModelBlockRendererImplMixin
 	
 	/**
 	 * Applies X-Ray's opacity mask after Indigo has already done its shading
-	 * and tinting.
+	 * and tinting. Wraps the transform that Indigo pushes for each block,
+	 * which covers both terrain and moving blocks.
 	 */
-	@Inject(method = "transform", at = @At("RETURN"), require = 0)
-	private void onTransform(MutableQuadView quad,
-		CallbackInfoReturnable<Boolean> cir)
+	@ModifyArg(method = "tesselateBlock",
+		at = @At(value = "INVOKE",
+			target = "Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;pushTransform(Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadTransform;)V"),
+		require = 0)
+	private QuadTransform modifyOpacity(QuadTransform original)
 	{
-		if(!cir.getReturnValueZ())
-			return;
-		
 		XRayHack xray = WurstClient.INSTANCE.getHax().xRayHack;
 		if(!xray.isOpacityMode() || xray.isVisible(blockState.getBlock(), pos))
-			return;
+			return original;
 		
-		quad.chunkLayer(ChunkSectionLayer.TRANSLUCENT);
-		for(int i = 0; i < 4; i++)
-			quad.color(i, quad.color(i) & xray.getOpacityColorMask());
+		int opacityMask = xray.getOpacityColorMask();
+		return quad -> {
+			if(!original.transform(quad))
+				return false;
+			
+			quad.chunkLayer(ChunkSectionLayer.TRANSLUCENT);
+			for(int i = 0; i < 4; i++)
+				quad.color(i, quad.color(i) & opacityMask);
+			
+			return true;
+		};
 	}
 }

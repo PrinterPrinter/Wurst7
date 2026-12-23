@@ -145,10 +145,9 @@ public final class KeybindManagerScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
-		listGui.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		listGui.extractRenderState(extractor);
 		
 		extractor.centeredText(font, "Keybind Manager", width / 2, 8,
 			CommonColors.WHITE);
@@ -158,8 +157,7 @@ public final class KeybindManagerScreen extends Screen
 			CommonColors.WHITE);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 	}
 	
 	@Override
@@ -186,8 +184,8 @@ public final class KeybindManagerScreen extends Screen
 		}
 		
 		@Override
-		public void extractContent(GuiGraphicsExtractor extractor, int mouseX,
-			int mouseY, boolean hovered, float tickDelta)
+		public void extractContent(GuiGraphicsExtractor extractor,
+			boolean hovered)
 		{
 			int x = getContentX();
 			int y = getContentY();

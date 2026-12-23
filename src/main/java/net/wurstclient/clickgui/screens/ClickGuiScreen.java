@@ -54,19 +54,17 @@ public final class ClickGuiScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
-		gui.render(extractor, mouseX, mouseY, partialTicks);
+		gui.render(extractor, extractor.mouseX(), extractor.mouseY(),
+			extractor.deltaTracker().getGameTimeDeltaTicks());
 	}
 	
 	@Override
-	public void extractBackground(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float deltaTicks)
+	public void extractBackground(GuiGraphicsExtractor extractor)
 	{
 		// Don't blur
 	}

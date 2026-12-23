@@ -18,13 +18,13 @@ import javax.imageio.ImageIO;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -161,8 +161,7 @@ public final class EditColorScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		Font tr = minecraft.font;
 		
@@ -178,8 +177,8 @@ public final class EditColorScreen extends Screen
 		int fh = paletteHeight;
 		float u = 0;
 		float v = 0;
-		extractor.blit(RenderPipelines.GUI_TEXTURED, paletteIdentifier, x, y, u,
-			v, w, h, fw, fh);
+		extractor.blit(GuiPipeline.TEXTURED, paletteIdentifier, x, y, u, v, w,
+			h, fw, fh);
 		
 		// RGB letters
 		extractor.text(tr, "#", fieldsX - 3 - tr.width("#"), fieldsY + 6,
@@ -191,14 +190,10 @@ public final class EditColorScreen extends Screen
 		extractor.text(tr, "B:", fieldsX + 150 - 3 - tr.width("B:"),
 			fieldsY + 6 + 35, CommonColors.BLUE, false);
 		
-		hexValueField.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
-		redValueField.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
-		greenValueField.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
-		blueValueField.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
+		hexValueField.extractRenderState(extractor);
+		redValueField.extractRenderState(extractor);
+		greenValueField.extractRenderState(extractor);
+		blueValueField.extractRenderState(extractor);
 		
 		// Color preview
 		
@@ -218,8 +213,7 @@ public final class EditColorScreen extends Screen
 			color.getRGB());
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 	}
 	
 	@Override

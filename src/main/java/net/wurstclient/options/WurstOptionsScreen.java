@@ -152,16 +152,14 @@ public class WurstOptionsScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		renderTitles(extractor);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
-		renderButtonTooltip(extractor, mouseX, mouseY);
+		renderButtonTooltip(extractor, extractor.mouseX(), extractor.mouseY());
 	}
 	
 	private void renderTitles(GuiGraphicsExtractor extractor)
@@ -187,7 +185,7 @@ public class WurstOptionsScreen extends Screen
 	{
 		for(AbstractWidget button : Screens.getWidgets(this))
 		{
-			if(!button.isHoveredOrFocused()
+			if(!button.isHighlighted()
 				|| !(button instanceof WurstOptionsButton))
 				continue;
 			
@@ -242,8 +240,7 @@ public class WurstOptionsScreen extends Screen
 		}
 		
 		@Override
-		protected void extractContents(GuiGraphicsExtractor drawContext, int i,
-			int j, float f)
+		protected void extractContents(GuiGraphicsExtractor drawContext)
 		{
 			extractDefaultSprite(drawContext);
 			extractDefaultLabel(drawContext.textRendererForWidget(this,

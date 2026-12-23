@@ -44,7 +44,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
@@ -408,10 +407,9 @@ public final class AltManagerScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
-		listGui.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		listGui.extractRenderState(extractor);
 		
 		// skin preview
 		Alt alt = listGui.getSelectedAlt();
@@ -444,11 +442,10 @@ public final class AltManagerScreen extends Screen
 		}
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
-		renderButtonTooltip(extractor, mouseX, mouseY);
-		renderAltTooltip(extractor, mouseX, mouseY);
+		renderButtonTooltip(extractor, extractor.mouseX(), extractor.mouseY());
+		renderAltTooltip(extractor, extractor.mouseX(), extractor.mouseY());
 	}
 	
 	private void renderAltTooltip(GuiGraphicsExtractor extractor, int mouseX,
@@ -501,7 +498,7 @@ public final class AltManagerScreen extends Screen
 	{
 		for(AbstractWidget button : Screens.getWidgets(this))
 		{
-			if(!button.isHoveredOrFocused())
+			if(!button.isHighlighted())
 				continue;
 			
 			if(button != importButton && button != exportButton)
@@ -530,7 +527,8 @@ public final class AltManagerScreen extends Screen
 		// line-wrap
 		StringJoiner joiner = new StringJoiner("\n");
 		font.getSplitter().splitLines(translated, 200, Style.EMPTY).stream()
-			.map(FormattedText::getString).forEach(s -> joiner.add(s));
+			.map(line -> line.getString(Component.STRING_SIZE_LIMIT))
+			.forEach(s -> joiner.add(s));
 		String wrapped = joiner.toString();
 		
 		// add to tooltip
@@ -579,8 +577,8 @@ public final class AltManagerScreen extends Screen
 		}
 		
 		@Override
-		public void extractContent(GuiGraphicsExtractor extractor, int mouseX,
-			int mouseY, boolean hovered, float tickDelta)
+		public void extractContent(GuiGraphicsExtractor extractor,
+			boolean hovered)
 		{
 			int x = getContentX();
 			int y = getContentY();

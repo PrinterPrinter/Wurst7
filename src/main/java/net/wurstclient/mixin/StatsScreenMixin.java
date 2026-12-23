@@ -77,10 +77,10 @@ public abstract class StatsScreenMixin extends Screen
 	}
 	
 	@Inject(
-		method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+		method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 		at = @At("TAIL"))
 	private void onExtractRenderState(GuiGraphicsExtractor extractor,
-		int mouseX, int mouseY, float partialTicks, CallbackInfo ci)
+		CallbackInfo ci)
 	{
 		WurstClient.INSTANCE.getOtfs().wurstOptionsOtf
 			.drawWurstLogoOnButton(extractor, wurstOptionsButton);

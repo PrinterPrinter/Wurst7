@@ -85,17 +85,15 @@ public final class EnterProfileNameScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		extractor.centeredText(minecraft.font, "Name your new profile",
 			width / 2, 20, CommonColors.WHITE);
 		
-		valueField.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		valueField.extractRenderState(extractor);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 	}
 	
 	@Override

@@ -7,8 +7,11 @@
  */
 package net.wurstclient.other_features;
 
+import java.util.Map;
+
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.BrandPayload;
+import net.minecraft.network.protocol.common.custom.ModListPayload;
 import net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket;
 import net.wurstclient.DontBlock;
 import net.wurstclient.SearchTags;
@@ -47,6 +50,10 @@ public final class VanillaSpoofOtf extends OtherFeature
 			if(packet.payload() instanceof BrandPayload)
 				event.setPacket(new ServerboundCustomPayloadPacket(
 					new BrandPayload("vanilla")));
+			else if(packet.payload() instanceof ModListPayload)
+				// Vanilla sends an empty mod list during configuration
+				event.setPacket(new ServerboundCustomPayloadPacket(
+					new ModListPayload(Map.of())));
 			else
 				// Block mod payloads, including minecraft:register
 				event.cancel();

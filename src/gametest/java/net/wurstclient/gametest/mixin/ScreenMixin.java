@@ -34,7 +34,7 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler
 	 */
 	@Inject(method = "extractPanorama", at = @At("HEAD"), cancellable = true)
 	public void onExtractPanorama(GuiGraphicsExtractor extractor,
-		float deltaTicks, CallbackInfo ci)
+		CallbackInfo ci)
 	{
 		extractor.fill(0, 0, width, height, CommonColors.GRAY);
 		ci.cancel();

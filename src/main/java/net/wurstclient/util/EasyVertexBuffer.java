@@ -15,6 +15,7 @@ import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -23,13 +24,13 @@ import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.MeshData.DrawState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
 
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.TextureTransform;
 import net.wurstclient.WurstClient;
@@ -130,16 +131,18 @@ public final class EasyVertexBuffer implements AutoCloseable
 		
 		RenderTarget framebuffer =
 			WurstClient.MC.gameRenderer.mainRenderTarget();
-		RenderPipeline pipeline = layer.pipeline();
+		RenderPipeline pipeline =
+			layer.prepare().pipelineProvider().apply(null);
 		GpuBuffer indexBuffer = shapeIndexBuffer.getBuffer(indexCount);
 		
 		try(RenderPass renderPass =
 			RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-				() -> "something from Wurst", framebuffer.getColorTextureView(),
-				Optional.empty(), framebuffer.getDepthTextureView(),
-				OptionalDouble.empty()))
+				() -> "something from Wurst", RenderPassLayouts.COLOR_DEPTH,
+				framebuffer.getColorTextureView(), Optional.empty(),
+				framebuffer.getDepthTextureView(), OptionalDouble.empty()))
 		{
-			renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+			renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline,
+				renderPass.activeSubpass()));
 			RenderSystem.bindDefaultUniforms(renderPass);
 			renderPass.setUniform("DynamicTransforms", gpuBufferSlice);
 			renderPass.setVertexBuffer(0, vertexBuffer.slice());

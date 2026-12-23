@@ -129,23 +129,21 @@ public final class SelectFileScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
-		listGui.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		listGui.extractRenderState(extractor);
 		
 		extractor.centeredText(minecraft.font, setting.getName(), width / 2, 12,
 			CommonColors.WHITE);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
-		if(doneButton.isHoveredOrFocused() && !doneButton.active)
+		if(doneButton.isHighlighted() && !doneButton.active)
 			extractor.setComponentTooltipForNextFrame(font,
 				Arrays
 					.asList(Component.literal("You must first select a file.")),
-				mouseX, mouseY);
+				extractor.mouseX(), extractor.mouseY());
 	}
 	
 	@Override
@@ -178,8 +176,8 @@ public final class SelectFileScreen extends Screen
 		}
 		
 		@Override
-		public void extractContent(GuiGraphicsExtractor extractor, int mouseX,
-			int mouseY, boolean hovered, float tickDelta)
+		public void extractContent(GuiGraphicsExtractor extractor,
+			boolean hovered)
 		{
 			int x = getContentX();
 			int y = getContentY();

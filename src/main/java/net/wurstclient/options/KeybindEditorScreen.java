@@ -95,8 +95,7 @@ public final class KeybindEditorScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		extractor.centeredText(font,
 			(oldKey != null ? "Edit" : "Add") + " Keybind", width / 2, 20,
@@ -107,12 +106,10 @@ public final class KeybindEditorScreen extends Screen
 		extractor.text(font, "Commands (separated by ';')", width / 2 - 100, 87,
 			WurstColors.VERY_LIGHT_GRAY);
 		
-		commandField.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
+		commandField.extractRenderState(extractor);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 	}
 	
 	@Override

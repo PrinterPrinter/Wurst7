@@ -225,8 +225,7 @@ public abstract class AltEditorScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		// skin preview
 		AltRenderer.drawAltBack(extractor, nameOrEmailBox.getValue(),
@@ -252,9 +251,8 @@ public abstract class AltEditorScreen extends Screen
 				CommonColors.WHITE);
 		
 		// text boxes
-		nameOrEmailBox.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
-		passwordBox.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		nameOrEmailBox.extractRenderState(extractor);
+		passwordBox.extractRenderState(extractor);
 		
 		// red flash for errors
 		if(errorTimer > 0)
@@ -266,8 +264,7 @@ public abstract class AltEditorScreen extends Screen
 		}
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 	}
 	
 	@Override

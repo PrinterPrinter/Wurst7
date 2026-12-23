@@ -228,8 +228,7 @@ public final class NavigatorMainScreen extends NavigatorScreen
 		{
 			extractor.text(WurstClient.MC.font, "Search: ", middleX - 150, 32,
 				txtColor);
-			searchBar.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			searchBar.extractRenderState(extractor);
 		}
 		
 		// feature list

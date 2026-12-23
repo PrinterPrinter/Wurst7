@@ -143,8 +143,7 @@ public abstract class NavigatorScreen extends Screen
 	}
 	
 	@Override
-	public final void extractRenderState(GuiGraphicsExtractor extractor,
-		int mouseX, int mouseY, float partialTicks)
+	public final void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		// background
 		int bgx1 = middleX - 154;
@@ -178,12 +177,12 @@ public abstract class NavigatorScreen extends Screen
 				drawDownShadow(extractor, x1, y1, x2, y2);
 		}
 		
-		onRender(extractor, mouseX, mouseY, partialTicks);
+		onRender(extractor, extractor.mouseX(), extractor.mouseY(),
+			extractor.deltaTracker().getGameTimeDeltaTicks());
 	}
 	
 	@Override
-	public void extractBackground(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float deltaTicks)
+	public void extractBackground(GuiGraphicsExtractor extractor)
 	{
 		// Don't blur
 	}

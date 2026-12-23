@@ -138,12 +138,11 @@ public final class EditBlockListScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		Matrix3x2fStack matrixStack = extractor.pose();
 		
-		listGui.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		listGui.extractRenderState(extractor);
 		
 		extractor.centeredText(minecraft.font,
 			blockList.getName() + " (" + blockList.size() + ")", width / 2, 12,
@@ -151,12 +150,10 @@ public final class EditBlockListScreen extends Screen
 		
 		matrixStack.pushMatrix();
 		
-		blockNameField.extractRenderState(extractor, mouseX, mouseY,
-			partialTicks);
+		blockNameField.extractRenderState(extractor);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
 		extractor.guiRenderState.up();
 		matrixStack.pushMatrix();
@@ -223,8 +220,8 @@ public final class EditBlockListScreen extends Screen
 		}
 		
 		@Override
-		public void extractContent(GuiGraphicsExtractor extractor, int mouseX,
-			int mouseY, boolean hovered, float tickDelta)
+		public void extractContent(GuiGraphicsExtractor extractor,
+			boolean hovered)
 		{
 			int x = getContentX();
 			int y = getContentY();

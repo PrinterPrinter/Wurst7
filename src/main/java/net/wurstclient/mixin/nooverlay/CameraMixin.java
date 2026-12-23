@@ -23,11 +23,10 @@ public abstract class CameraMixin
 	 * Disables water, lava, and powder snow fog when NoOverlay is enabled. Also
 	 * prevents the FOV reduction in water and lava.
 	 */
-	@Inject(
-		method = "getFluidInCamera()Lnet/minecraft/world/level/material/FogType;",
+	@Inject(method = "getFogType()Lnet/minecraft/world/level/material/FogType;",
 		at = @At("HEAD"),
 		cancellable = true)
-	private void onGetFluidInCamera(CallbackInfoReturnable<FogType> cir)
+	private void onGetFogType(CallbackInfoReturnable<FogType> cir)
 	{
 		if(WurstClient.INSTANCE.getHax().noOverlayHack.isEnabled())
 			cir.setReturnValue(FogType.NONE);

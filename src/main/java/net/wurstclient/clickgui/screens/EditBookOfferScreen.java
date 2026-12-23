@@ -272,8 +272,7 @@ public final class EditBookOfferScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
-		int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor extractor)
 	{
 		Matrix3x2fStack matrixStack = extractor.pose();
 		
@@ -316,12 +315,11 @@ public final class EditBookOfferScreen extends Screen
 		extractor.text(tr, price, x + 28, y + 18, CommonColors.LIGHT_GRAY,
 			false);
 		
-		levelField.extractRenderState(extractor, mouseX, mouseY, partialTicks);
-		priceField.extractRenderState(extractor, mouseX, mouseY, partialTicks);
+		levelField.extractRenderState(extractor);
+		priceField.extractRenderState(extractor);
 		
 		for(Renderable drawable : renderables)
-			drawable.extractRenderState(extractor, mouseX, mouseY,
-				partialTicks);
+			drawable.extractRenderState(extractor);
 		
 		matrixStack.translate(width / 2 - 100, 112);
 		

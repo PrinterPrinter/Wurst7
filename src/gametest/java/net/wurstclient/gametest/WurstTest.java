@@ -61,6 +61,9 @@ public class WurstTest implements FabricClientGameTest
 		LOGGER.info("Reached title screen");
 		AltManagerTest.testAltManagerButton(context);
 		
+		ModListPrivacyTest modListPrivacyTest = new ModListPrivacyTest();
+		modListPrivacyTest.start();
+		
 		LOGGER.info("Creating test world");
 		TestWorldBuilder worldBuilder = context.worldBuilder();
 		worldBuilder.adjustSettings(creator -> {
@@ -78,6 +81,7 @@ public class WurstTest implements FabricClientGameTest
 			LOGGER.info("Exiting test world");
 		}
 		
+		modListPrivacyTest.finish();
 		LOGGER.info("Test complete");
 	}
 	
@@ -92,7 +96,7 @@ public class WurstTest implements FabricClientGameTest
 		context.runOnClient(mc -> mc.options.chunkSectionFadeInTime().set(0.0));
 		
 		runCommand(server, "time set noon");
-		runCommand(server, "tp 0 -57 0");
+		runCommand(server, "tp 0 -57.0 0");
 		BlockTestHelper.setBlocksAndWait(context, spContext, blocks -> {
 			blocks.fill(0, -60, 0, 0, -58, 0, Blocks.SMOOTH_STONE);
 			blocks.fill(-12, -60, 10, 12, -48, 10, Blocks.SMOOTH_STONE);
@@ -115,9 +119,9 @@ public class WurstTest implements FabricClientGameTest
 		
 		LOGGER.info("Opening inventory");
 		input.pressKey(InputConstants.KEY_E);
-		input.setCursorPos(427, 240);
+		input.setCursorPos(0, 0);
 		assertScreenshotEquals(context, "inventory",
-			"https://i.imgur.com/LyQ5FSD.png");
+			"https://i.imgur.com/fXSEqL7.png");
 		input.pressKey(InputConstants.KEY_ESCAPE);
 		
 		runWurstCommand(context,
